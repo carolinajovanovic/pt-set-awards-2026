@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 PT SET Awards</title>
+  <style>
+    :root {
+      --bg-deep: #070d1f;
+      --bg-card: #101935;
+      --bg-card-alt: #162247;
+      --bg-input: #0a1128;
+      --border: #263566;
+      --border-gold: rgba(245, 158, 11, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --blue: #2563eb;
+      --blue-hover: #3b82f6;
+      --green: #10b981;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #111e45 0%, #070d1f 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 13, 31, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .timer-box.urgent {
+      border-color: var(--red);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+    }
+
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-mini:hover {
+      background: #223366;
+    }
+
+    .btn-host-toggle {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-host-toggle.unlocked {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-host-toggle.locked {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tabs.player-mode {
+      grid-template-columns: 1fr;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #070d1f;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .pill-count {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-gold {
+      border-color: var(--border-gold);
+      background: linear-gradient(145deg, #121d3d 0%, #1a1736 100%);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-light);
+      border-color: var(--border-gold);
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #070d1f;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-green:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #213263;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.28);
+    }
+
+    /* Grids */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .setup-grid {
+        grid-template-columns: 360px 1fr;
+      }
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .enabler-list {
+      max-height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      padding-right: 4px;
+    }
+
+    .enabler-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .enabler-item span.idx {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 24px;
+    }
+
+    .enabler-item input {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 14px;
+      border-color: transparent;
+      background: transparent;
+      font-weight: 600;
+    }
+
+    .enabler-item input:focus {
+      background: var(--bg-card);
+      border-color: var(--gold);
+    }
+
+    .awards-list {
+      max-height: 580px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      padding-right: 4px;
+    }
+
+    .award-edit-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .award-edit-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .emoji-input {
+      width: 52px;
+      text-align: center;
+      font-size: 20px;
+      padding: 6px;
+    }
+
+    .title-input {
+      flex: 1;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 10px;
+    }
+
+    .desc-input {
+      width: 100%;
+      font-size: 13px;
+      color: #cbd5e1;
+      padding: 7px 10px;
+    }
+
+    /* Voting Grid */
+    .voter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .voter-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .voter-chip.voted {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .ballot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .ballot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .ballot-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ballot-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ballot-row.assigned {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .ballot-person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .ballot-select {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 9px;
+    }
+
+    /* Reveal Stage */
+    .spotlight {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at center, #1e2959 0%, #0b122b 100%);
+      margin-bottom: 20px;
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.22);
+    }
+
+    .spotlight-emoji {
+      font-size: 56px;
+      margin: 10px 0;
+    }
+
+    .spotlight-award {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .spotlight-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 640px;
+      margin: 0 auto 16px;
+      font-style: italic;
+    }
+
+    .spotlight-winner {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .winners-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .winners-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .winners-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .winner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 7, 18, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Pure CSS Confetti Particles */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 70;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⚙️</div>
+        <div>
+          <div class="brand-title">2026 PT <span>SET Awards</span></div>
+          <div class="brand-sub">Room: <strong id="headerRoomText" style="color:#fde68a;">PTSET26</strong> • 9 SET Leaders • 1 Unique Character Each</div>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div id="timerBox" class="timer-box">
+          <span>⏱️</span>
+          <span id="timerText" class="timer-digits">05:00</span>
+          <button type="button" id="btnTimerToggle" class="btn-mini host-only" data-action="toggle-timer">Start</button>
+          <button type="button" id="btnTimerReset" class="btn-mini host-only" data-action="reset-timer">Reset</button>
+        </div>
+
+        <button type="button" id="btnHostToggle" class="btn-host-toggle locked" data-action="toggle-host-mode">
+          🔒 Locked (Player View)
+        </button>
+      </div>
+    </div>
+
+    <nav id="mainNavTabs" class="nav-tabs player-mode">
+      <button type="button" id="tabBtn-setup" class="tab-btn host-only" data-action="switch-tab" data-tab="setup">
+        ⚙️ 1. Setup &amp; Edit
+      </button>
+      <button type="button" id="tabBtn-vote" class="tab-btn active" data-action="switch-tab" data-tab="vote">
+        🗳️ 2. Cast Votes <span id="navVotePill" class="pill-count">0/9</span>
+      </button>
+      <button type="button" id="tabBtn-reveal" class="tab-btn host-only" data-action="switch-tab" data-tab="reveal">
+        ✨ 3. Live Reveal
+      </button>
+    </nav>
+  </header>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-box"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- =============================================================== -->
+    <!-- TAB 1: SETUP & EDIT (HOST MODE)                                 -->
+    <!-- =============================================================== -->
+    <section id="view-setup" class="view-section">
+      <div class="card card-gold">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="card-title">🎬 SET Host Control Center (Carolina) <span class="badge badge-green">Editing Active</span></div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Pre-loaded with the <strong>9 PT SET members</strong> (sorted A–Z) and <strong>9 PT SET Famous Character Awards</strong>. Edit any name or award below, or copy the locked Player Link for the huddle.
+            </p>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn-blue" data-action="copy-player-link">🔗 Copy Player Link</button>
+            <button type="button" class="btn-primary" data-action="switch-tab" data-tab="vote">Go to Voting Arena →</button>
+          </div>
+        </div>
+
+        <div class="flex-row" style="justify-content:space-between;">
+          <div class="flex-row">
+            <label style="font-size:12px; color:var(--text-muted);">Host PIN:</label>
+            <input type="password" id="inputHostPin" value="" style="width:85px; padding:6px 10px; font-weight:700;" />
+            <button type="button" class="btn-secondary" data-action="save-room-settings">Change PIN</button>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn-secondary" data-action="export-json">💾 Export Backup</button>
+            <button type="button" class="btn-secondary" data-action="open-import-modal">📂 Import Backup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Left: SET Members Roster (Sorted A-Z) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👥 SET Members (A–Z) <span id="badgeEnablerCount" class="badge badge-gold">9</span></div>
+            <button type="button" class="btn-secondary" data-action="open-bulk-enablers">Bulk Edit</button>
+          </div>
+          <div class="flex-row">
+            <input type="text" id="inputNewEnabler" placeholder="Add SET member..." style="flex:1;" />
+            <button type="button" class="btn-primary" data-action="add-enabler">+ Add</button>
+          </div>
+          <div id="enablerListContainer" class="enabler-list"></div>
+        </div>
+
+        <!-- Right: 9 SET Character Awards Lineup -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎭 SET Character Awards <span id="badgeAwardCount" class="badge">9</span></div>
+            <div class="flex-row">
+              <button type="button" class="btn-secondary" data-action="open-backup-bank">✨ Extra SET Bank</button>
+              <button type="button" class="btn-blue" data-action="add-custom-award">+ New Award</button>
+              <button type="button" class="btn-secondary" data-action="reset-default-awards">Reset 9</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:#fde68a; background:rgba(245,158,11,0.1); padding:8px 12px; border-radius:9px; border:1px solid rgba(245,158,11,0.25);">
+            ✏️ Click any emoji, title, or description below to edit directly. Everything saves automatically!
+          </div>
+          <div id="awardsListContainer" class="awards-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- TAB 2: CAST VOTES (AWARD -> SET MEMBER)                         -->
+    <!-- =============================================================== -->
+    <section id="view-vote" class="view-section active">
+      <!-- Locked Player Banner -->
+      <div id="playerBanner" class="card" style="padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span style="font-size:13px; color:var(--text-muted);">
+          🔒 You are in <strong style="color:#fff;">SET Player Mode</strong>. Match 1 unique SET member to each Character Award below!
+        </span>
+        <button type="button" class="btn-secondary" data-action="open-pin-modal">🔑 Host? Unlock Setup &amp; Reveal</button>
+      </div>
+
+      <!-- Live Progress & Host Controls -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 Live SET Ballot Tracker <span id="badgeVoteProgress" class="badge badge-green">0 / 9 Submitted</span></div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Match <strong>1 unique SET member</strong> to each of the 9 Character Awards below, or switch to <strong>Live Group Screen Vote</strong> to tally everyone's votes together on one shared screen!
+            </p>
+          </div>
+          <div class="flex-row">
+            <button type="button" id="btnVoteModeSingle" class="btn-primary" data-action="set-vote-mode" data-mode="single">👤 Individual Ballot</button>
+            <button type="button" id="btnVoteModeGroup" class="btn-secondary" data-action="set-vote-mode" data-mode="group">📺 Live Group Screen Vote</button>
+            <button type="button" class="btn-secondary host-only" data-action="simulate-votes">🪄 Simulate Demo</button>
+            <button type="button" class="btn-danger host-only" data-action="clear-all-votes">🗑️ Reset Votes</button>
+            <button type="button" class="btn-primary host-only" data-action="finish-and-reveal">🏆 Finish &amp; Reveal Winners</button>
+          </div>
+        </div>
+
+        <div id="voterChipsWrapper">
+          <div style="font-size:12px; color:var(--text-muted);">SET Ballots Status:</div>
+          <div id="voterChipsContainer" class="voter-chips"></div>
+        </div>
+      </div>
+
+      <!-- Individual Ballot Form -->
+      <div id="singleBallotCard" class="card">
+        <div class="card-header">
+          <div class="flex-row" style="flex:1;">
+            <label for="selectCurrentVoter" style="font-size:14px; font-weight:800; color:var(--gold-light);">🙋 I am voting as:</label>
+            <select id="selectCurrentVoter" style="min-width:200px; font-weight:700;"></select>
+            <input type="text" id="inputSearchEnabler" placeholder="Filter awards..." style="width:170px;" />
+          </div>
+          <div class="flex-row">
+            <span id="badgeAssignedStatus" class="badge badge-gold">Matched: 0 / 9</span>
+            <button type="button" class="btn-secondary" data-action="autofill-ballot">🎲 Auto-Fill Remaining</button>
+            <button type="button" class="btn-secondary" data-action="clear-my-ballot">Clear</button>
+          </div>
+        </div>
+
+        <div id="ballotGridContainer" class="ballot-grid"></div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <span style="font-size:12px; color:var(--text-muted);">
+            💡 Tip: Click the green <strong>✓ Name ✕</strong> pill on any card to unselect or swap someone anytime.
+          </span>
+          <button type="button" class="btn-green" data-action="submit-ballot">✅ Submit My Official SET Ballot</button>
+        </div>
+      </div>
+
+      <!-- Shared-Screen Live Group Tally Mode -->
+      <div id="groupTallyCard" class="card hidden">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📺 Live Group Screen Voting <span class="badge badge-gold">Same-Screen Mode</span></div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Sharing your screen with the SET team? Call out each award and tap a SET member's name to add <strong>+1 vote</strong> (tap <strong>−</strong> to undo), then hit <strong>Reveal 1-to-1 Winners</strong>!
+            </p>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn-secondary" data-action="clear-group-tallies">Clear Live Tallies</button>
+            <button type="button" class="btn-primary" data-action="finish-and-reveal">🏆 Reveal 1-to-1 Winners →</button>
+          </div>
+        </div>
+
+        <div id="groupTallyGridContainer" class="ballot-grid"></div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- TAB 3: LIVE REVEAL (FAIR 1-TO-1 MATCHING)                       -->
+    <!-- =============================================================== -->
+    <section id="view-reveal" class="view-section">
+      <div class="card card-gold">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="card-title">🏆 2026 PT SET Awards Ceremony</div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Fair 1-to-1 Matching Engine guarantees <strong>all 9 SET leaders win 1 distinct character award</strong>, resolving ties by highest vote share &amp; fair coin-flip.
+            </p>
+          </div>
+          <div class="flex-row host-only">
+            <button type="button" id="btnRevealNext" class="btn-primary" data-action="reveal-next">✨ Reveal Next Winner (1/9)</button>
+            <button type="button" class="btn-secondary" data-action="reveal-all">👁️ Reveal All</button>
+            <button type="button" class="btn-blue" data-action="copy-results-chat">📋 Copy Results for Chat</button>
+            <button type="button" class="btn-secondary" data-action="reroll-ties">🎲 Re-Roll Ties</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotlight Card -->
+      <div id="spotlightBox" class="spotlight hidden">
+        <div id="spotlightStepBadge" class="badge badge-gold">AWARD #1 OF 9</div>
+        <div id="spotlightEmoji" class="spotlight-emoji">🏆</div>
+        <div id="spotlightAwardTitle" class="spotlight-award">The Award Title</div>
+        <div id="spotlightAwardDesc" class="spotlight-desc">"Funny persona description"</div>
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:4px;">Presented To</div>
+        <div id="spotlightWinnerName" class="spotlight-winner">Winner Name</div>
+        <div id="spotlightStats" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Winners Grid -->
+      <div id="winnersGridContainer" class="winners-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: HOST PIN -->
+  <div id="modalPin" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="card-header">
+        <div class="card-title">🔑 Unlock Host Mode</div>
+        <button type="button" class="btn-mini" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+        Enter the Host PIN to unlock Setup, Timer controls, and Live Reveal.
+      </p>
+      <input type="password" id="inputPinAttempt" placeholder="Enter Host PIN" style="width:100%; text-align:center; font-size:20px; font-weight:800; letter-spacing:4px; margin-bottom:14px;" />
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" data-action="close-modals">Cancel</button>
+        <button type="button" class="btn-primary" data-action="verify-pin">Unlock Host</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK EDIT SET MEMBERS -->
+  <div id="modalBulkEnablers" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">👥 Bulk Edit SET Members (Auto-Sorted A–Z)</div>
+        <button type="button" class="btn-mini" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        Enter one SET member name per line. They will be sorted alphabetically A–Z automatically.
+      </p>
+      <textarea id="textareaBulkEnablers" rows="11" style="width:100%; margin-bottom:12px;"></textarea>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" data-action="close-modals">Cancel</button>
+        <button type="button" class="btn-primary" data-action="save-bulk-enablers">Save Roster</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXTRA SET PERSONA BANK -->
+  <div id="modalBackupBank" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">✨ Extra SET Character Awards Bank</div>
+        <button type="button" class="btn-mini" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+        Click <strong>+ Add</strong> to add any backup SET character to your active lineup.
+      </p>
+      <div id="backupBankList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="flex-row" style="justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-primary" data-action="close-modals">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT JSON -->
+  <div id="modalImportJson" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">📂 Import Session / Ballots JSON</div>
+        <button type="button" class="btn-mini" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        Paste an exported JSON backup below to restore awards, roster, or merge ballots.
+      </p>
+      <textarea id="textareaImportJson" rows="8" placeholder='{"enablers": [...], "awards": [...]}' style="width:100%; margin-bottom:12px; font-size:12px;"></textarea>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" data-action="close-modals">Cancel</button>
+        <button type="button" class="btn-primary" data-action="run-import-json">Import Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZERO-DEPENDENCY SYNCHRONOUS JAVASCRIPT -->
+  <script>
+    (function () {
+      "use strict";
+
+      // -----------------------------------------------------------------------
+      // 1. DEFAULT DATA (9 ALPHABETICAL PT SET MEMBERS & 9 SET CHARACTER AWARDS)
+      // -----------------------------------------------------------------------
+      var DEFAULT_ENABLERS = [
+        "Carolina", "Emanuel", "Jared", "Justin", "Mona",
+        "Moritz", "Noelia", "Tina", "Zahra"
+      ].sort(function (a, b) {
+        return a.localeCompare(b, undefined, { sensitivity: "base" });
+      });
+
+      var DEFAULT_AWARDS = [
+        {
+          id: "set_1",
+          emoji: "🎩",
+          title: "The Godfather Award",
+          desc: "Makes executive offers and political moves nobody in the organization can refuse."
+        },
+        {
+          id: "set_2",
+          emoji: "🧙‍♂️",
+          title: "The Wizard of Oz Award",
+          desc: "Pulls back the curtain on messy variance and lands the final financial story right on the spot."
+        },
+        {
+          id: "set_3",
+          emoji: "🏭",
+          title: "The Willy Wonka Award",
+          desc: "Orchestrates a wonderfully complex global factory network like a master chocolatier."
+        },
+        {
+          id: "set_4",
+          emoji: "🧪",
+          title: "The Walter White (Breaking Bad) Award",
+          desc: "Master of Drug Substance chemistry—cooks up 99.9% pure manufacturing numbers every single time."
+        },
+        {
+          id: "set_5",
+          emoji: "🧬",
+          title: "The Albert Einstein Award",
+          desc: "Turns mind-bending Cell & Gene R&D science into pure genius."
+        },
+        {
+          id: "set_6",
+          emoji: "🤖",
+          title: "The Terminator Award",
+          desc: "Half human, half AI machine—automates the team's work before anyone else has finished their coffee."
+        },
+        {
+          id: "set_7",
+          emoji: "🎅",
+          title: "The Santa Claus Award",
+          desc: "Delivers millions of doses across oceans, borders, and time zones right on schedule."
+        },
+        {
+          id: "set_8",
+          emoji: "🔍",
+          title: "The Sherlock Holmes Award",
+          desc: "Spots a 0.01% quality deviation from a mile away—nothing passes unless it's spotless."
+        },
+        {
+          id: "set_9",
+          emoji: "🧭",
+          title: "The Yoda Award",
+          desc: "Offers wise, calm guidance whenever leadership drama or talent puzzles strike."
+        }
+      ];
+
+      var BACKUP_AWARDS = [
+        {
+          emoji: "☂️",
+          title: "The Mary Poppins Award",
+          desc: "Shows up with the exact people solution needed to turn chaos into harmony."
+        },
+        {
+          emoji: "⚡",
+          title: "The Nikola Tesla Award",
+          desc: "Invents futuristic Cell & Gene breakthroughs decades ahead of the rest of the room."
+        },
+        {
+          emoji: "🕶️",
+          title: "The Anna Wintour Award",
+          desc: "Most fashionable SET leader who single-handedly makes manufacturing finance look effortlessly cool."
+        },
+        {
+          emoji: "🚒",
+          title: "The James Bond Award",
+          desc: "Extinguishes an unexpected site, system, or allocation crisis before anyone else even smells smoke."
+        },
+        {
+          emoji: "🏓",
+          title: "The Forrest Gump Award",
+          desc: "Claims to be 'just playing for fun' at the SET offsite while packing a tournament-grade ping-pong backhand."
+        }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. APPLICATION STATE & URL PARAMS
+      // -----------------------------------------------------------------------
+      
+      
+      
+
+      var state = {
+        roomCode: "PTSET26",
+        pin: "",
+        isHost: false,
+        activeTab: "vote",
+        serverVersion: 0,
+        voteMode: "single",
+        enablers: JSON.parse(JSON.stringify(DEFAULT_ENABLERS)),
+        awards: JSON.parse(JSON.stringify(DEFAULT_AWARDS)),
+        ballots: {},
+        groupTallies: {},
+        draftAllocations: {},
+        currentVoter: DEFAULT_ENABLERS.indexOf("Carolina") !== -1 ? "Carolina" : DEFAULT_ENABLERS[0],
+        searchFilter: "",
+        timerSeconds: 300,
+        timerRunning: false,
+        timerInterval: null,
+        matches: [],
+        revealedCount: 0,
+        tieSeed: 42
+      };
+
+      // 3. SERVER SYNC
+      function api(method, url, payload) {
+        return fetch(url, {
+          method: method,
+          headers: { "Content-Type": "application/json" },
+          body: payload ? JSON.stringify(payload) : undefined
+        }).then(function (r) {
+          return r.json().then(function (j) { return { ok: r.ok, data: j }; });
+        });
+      }
+
+      function applyServerState(s) {
+        if (!s || typeof s.version !== "number") return;
+        var ballotsChanged = JSON.stringify(s.ballots || {}) !== JSON.stringify(state.ballots);
+        var configChanged = false;
+        // Host is the source of truth for roster/awards, so only players adopt them
+        if (!state.isHost) {
+          if (Array.isArray(s.enablers) && JSON.stringify(s.enablers) !== JSON.stringify(state.enablers)) {
+            state.enablers = s.enablers; configChanged = true;
+          }
+          if (Array.isArray(s.awards) && JSON.stringify(s.awards) !== JSON.stringify(state.awards)) {
+            state.awards = s.awards; configChanged = true;
+          }
+        }
+        state.ballots = s.ballots || {};
+        state.serverVersion = s.version;
+
+        if (state.activeTab === "vote") {
+          var ae = document.activeElement;
+          var busy = ae && (ae.tagName === "SELECT" || ae.tagName === "INPUT");
+          if (configChanged && !busy) {
+            renderVoteView();
+          } else if (ballotsChanged || configChanged) {
+            updateBallotCounts();
+            renderChips();
+          }
+        }
+      }
+
+      function pollState() {
+        api("GET", "/api/state").then(function (r) {
+          if (r.ok && r.data.version !== state.serverVersion) applyServerState(r.data);
+        }).catch(function () {});
+      }
+
+      // Host push: roster/awards always; ballots only when explicitly requested
+      function saveToStorage(includeBallots) {
+        if (!state.isHost) return;
+        var patch = { enablers: state.enablers, awards: state.awards };
+        if (includeBallots) patch.ballots = state.ballots;
+        api("POST", "/api/admin", { pin: state.pin, patch: patch }).then(function (r) {
+          if (!r.ok) showToast("❌ Could not save to server");
+          else state.serverVersion = r.data.version;
+        }).catch(function () { showToast("❌ Network error while saving"); });
+      }
+
+
+      // -----------------------------------------------------------------------
+      // 4. UTILITIES (HTML ESCAPING, TOASTS, CLIPBOARD, CONFETTI, MODALS)
+      // -----------------------------------------------------------------------
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        var container = document.getElementById("toastContainer");
+        if (!container) return;
+        var item = document.createElement("div");
+        item.className = "toast-item";
+        item.textContent = msg;
+        container.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 3200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Copied!");
+        } catch (e) {
+          showToast("Copy failed—please copy manually.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function triggerConfetti() {
+        var colors = ["#f59e0b", "#38bdf8", "#10b981", "#2563eb", "#a855f7", "#fde68a"];
+        for (var i = 0; i < 42; i++) {
+          var piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.floor(Math.random() * 100) + "vw";
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + "s";
+          document.body.appendChild(piece);
+          (function (el) {
+            setTimeout(function () {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            }, 3100);
+          })(piece);
+        }
+      }
+
+      function openPinModal() {
+        var inp = document.getElementById("inputPinAttempt");
+        if (inp) inp.value = "";
+        document.getElementById("modalPin").classList.add("open");
+        if (inp) setTimeout(function () { inp.focus(); }, 50);
+      }
+
+      function closeAllModals() {
+        var modals = document.querySelectorAll(".modal-backdrop");
+        for (var i = 0; i < modals.length; i++) {
+          modals[i].classList.remove("open");
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. ROLE UI, TABS & 5-MINUTE COUNTDOWN TIMER
+      // -----------------------------------------------------------------------
+      function applyRoleUI() {
+        var hostEls = document.querySelectorAll(".host-only");
+        for (var i = 0; i < hostEls.length; i++) {
+          if (state.isHost) {
+            hostEls[i].classList.remove("hidden");
+          } else {
+            hostEls[i].classList.add("hidden");
+          }
+        }
+
+        var toggleBtn = document.getElementById("btnHostToggle");
+        var navTabs = document.getElementById("mainNavTabs");
+        var playerBanner = document.getElementById("playerBanner");
+
+        if (state.isHost) {
+          if (toggleBtn) {
+            toggleBtn.className = "btn-host-toggle unlocked";
+            toggleBtn.textContent = "🔓 Host Mode (Unlocked)";
+          }
+          if (navTabs) navTabs.classList.remove("player-mode");
+          if (playerBanner) playerBanner.classList.add("hidden");
+        } else {
+          if (toggleBtn) {
+            toggleBtn.className = "btn-host-toggle locked";
+            toggleBtn.textContent = "🔒 Locked (Player View)";
+          }
+          if (navTabs) navTabs.classList.add("player-mode");
+          if (playerBanner) playerBanner.classList.remove("hidden");
+        }
+      }
+
+      function switchTab(tabName) {
+        if (!state.isHost && (tabName === "setup" || tabName === "reveal")) {
+          tabName = "vote";
+        }
+        state.activeTab = tabName;
+
+        var sections = document.querySelectorAll(".view-section");
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.remove("active");
+        }
+        var targetSection = document.getElementById("view-" + tabName);
+        if (targetSection) targetSection.classList.add("active");
+
+        var tabBtns = document.querySelectorAll(".tab-btn");
+        for (var j = 0; j < tabBtns.length; j++) {
+          tabBtns[j].classList.remove("active");
+        }
+        var activeBtn = document.getElementById("tabBtn-" + tabName);
+        if (activeBtn) activeBtn.classList.add("active");
+
+        if (tabName === "setup") {
+          renderSetupView();
+        } else if (tabName === "vote") {
+          renderVoteView();
+        } else if (tabName === "reveal") {
+          if (state.matches.length === 0) computeFairMatches();
+          renderRevealView();
+        }
+      }
+
+      function renderTimer() {
+        var mins = Math.floor(state.timerSeconds / 60);
+        var secs = state.timerSeconds % 60;
+        var formatted = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+        var digitsEl = document.getElementById("timerText");
+        var boxEl = document.getElementById("timerBox");
+        var btnEl = document.getElementById("btnTimerToggle");
+
+        if (digitsEl) digitsEl.textContent = formatted;
+        if (boxEl) {
+          if (state.timerSeconds <= 60 && state.timerSeconds > 0) {
+            boxEl.classList.add("urgent");
+          } else {
+            boxEl.classList.remove("urgent");
+          }
+        }
+        if (btnEl) btnEl.textContent = state.timerRunning ? "Pause" : "Start";
+      }
+
+      function toggleTimer() {
+        if (state.timerRunning) {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          renderTimer();
+        } else {
+          if (state.timerSeconds <= 0) state.timerSeconds = 300;
+          state.timerRunning = true;
+          renderTimer();
+          state.timerInterval = setInterval(function () {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds--;
+              renderTimer();
+            } else {
+              clearInterval(state.timerInterval);
+              state.timerRunning = false;
+              renderTimer();
+              showToast("⏰ Time's up! Ready for the SET Live Reveal!");
+            }
+          }, 1000);
+        }
+      }
+
+      function resetTimer() {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        state.timerSeconds = 300;
+        renderTimer();
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. SETUP VIEW RENDERER (SET MEMBERS & SET CHARACTER AWARDS)
+      // -----------------------------------------------------------------------
+      function renderSetupView() {
+        var headerRoom = document.getElementById("headerRoomText");
+        var inpRoom = null;
+        var inpPin = document.getElementById("inputHostPin");
+        if (headerRoom) headerRoom.textContent = state.roomCode;
+        
+        if (inpPin) inpPin.value = state.pin;
+
+        document.getElementById("badgeEnablerCount").textContent = state.enablers.length;
+        document.getElementById("badgeAwardCount").textContent = state.awards.length;
+
+        var enHtml = "";
+        for (var i = 0; i < state.enablers.length; i++) {
+          enHtml +=
+            '<div class="enabler-item">' +
+              '<span class="idx">' + (i + 1) + '.</span>' +
+              '<input type="text" class="js-edit-enabler" data-enabler-idx="' + i + '" value="' + escapeHtml(state.enablers[i]) + '" />' +
+              '<button type="button" class="btn-danger" data-action="remove-enabler" data-idx="' + i + '">✕</button>' +
+            '</div>';
+        }
+        document.getElementById("enablerListContainer").innerHTML = enHtml;
+
+        var awHtml = "";
+        for (var j = 0; j < state.awards.length; j++) {
+          var aw = state.awards[j];
+          awHtml +=
+            '<div class="award-edit-card">' +
+              '<div class="award-edit-top">' +
+                '<input type="text" class="emoji-input js-edit-award" data-award-idx="' + j + '" data-field="emoji" value="' + escapeHtml(aw.emoji) + '" />' +
+                '<input type="text" class="title-input js-edit-award" data-award-idx="' + j + '" data-field="title" value="' + escapeHtml(aw.title) + '" />' +
+                '<button type="button" class="btn-danger" data-action="remove-award" data-idx="' + j + '">Delete</button>' +
+              '</div>' +
+              '<input type="text" class="desc-input js-edit-award" data-award-idx="' + j + '" data-field="desc" value="' + escapeHtml(aw.desc) + '" />' +
+            '</div>';
+        }
+        document.getElementById("awardsListContainer").innerHTML = awHtml;
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. VOTING VIEW & ALLOCATION LOGIC (INDIVIDUAL & SAME-SCREEN GROUP VOTE)
+      // -----------------------------------------------------------------------
+      function updateBallotCounts() {
+        var total = state.enablers.length;
+        var submittedCount = Object.keys(state.ballots).filter(function (k) {
+          return state.enablers.indexOf(k) !== -1;
+        }).length;
+
+        var groupVotesTotal = 0;
+        for (var aKey in state.groupTallies) {
+          if (!state.groupTallies.hasOwnProperty(aKey)) continue;
+          var rowMap = state.groupTallies[aKey] || {};
+          for (var pKey in rowMap) {
+            if (rowMap.hasOwnProperty(pKey)) groupVotesTotal += (rowMap[pKey] || 0);
+          }
+        }
+
+        var navPill = document.getElementById("navVotePill");
+        var progBadge = document.getElementById("badgeVoteProgress");
+        if (state.voteMode === "group") {
+          if (navPill) navPill.textContent = groupVotesTotal + " votes";
+          if (progBadge) progBadge.textContent = groupVotesTotal + " Live Group Votes Cast";
+        } else {
+          if (navPill) navPill.textContent = submittedCount + "/" + total;
+          if (progBadge) progBadge.textContent = submittedCount + " / " + total + " Submitted";
+        }
+      }
+
+      function renderChips() {
+        renderChips();
+      }
+
+      function loadDraftForVoter(voterName) {
+        if (state.ballots[voterName]) {
+          state.draftAllocations = JSON.parse(JSON.stringify(state.ballots[voterName]));
+        } else {
+          state.draftAllocations = {};
+        }
+      }
+
+      function renderVoteView() {
+        updateBallotCounts();
+
+        var singleBtn = document.getElementById("btnVoteModeSingle");
+        var groupBtn = document.getElementById("btnVoteModeGroup");
+        var singleCard = document.getElementById("singleBallotCard");
+        var groupCard = document.getElementById("groupTallyCard");
+        var chipsWrap = document.getElementById("voterChipsWrapper");
+
+        if (state.voteMode === "group") {
+          if (singleBtn) singleBtn.className = "btn-secondary";
+          if (groupBtn) groupBtn.className = "btn-primary";
+          if (singleCard) singleCard.classList.add("hidden");
+          if (groupCard) groupCard.classList.remove("hidden");
+          if (chipsWrap) chipsWrap.classList.add("hidden");
+          renderGroupTallyGrid();
+          return;
+        } else {
+          if (singleBtn) singleBtn.className = "btn-primary";
+          if (groupBtn) groupBtn.className = "btn-secondary";
+          if (singleCard) singleCard.classList.remove("hidden");
+          if (groupCard) groupCard.classList.add("hidden");
+          if (chipsWrap) chipsWrap.classList.remove("hidden");
+        }
+
+        var selectEl = document.getElementById("selectCurrentVoter");
+        if (state.enablers.indexOf(state.currentVoter) === -1) {
+          state.currentVoter = state.enablers[0] || "";
+          loadDraftForVoter(state.currentVoter);
+        }
+        var optsHtml = "";
+        for (var i = 0; i < state.enablers.length; i++) {
+          var en = state.enablers[i];
+          var hasVoted = Boolean(state.ballots[en]);
+          optsHtml += '<option value="' + escapeHtml(en) + '"' + (en === state.currentVoter ? ' selected' : '') + '>' +
+            escapeHtml(en) + (hasVoted ? ' ✓ (Voted)' : '') +
+            '</option>';
+        }
+        selectEl.innerHTML = optsHtml;
+
+        renderChips();
+
+        var awardToPerson = {};
+        var validAwardIds = {};
+        for (var v = 0; v < state.awards.length; v++) {
+          validAwardIds[state.awards[v].id] = true;
+        }
+        var assignedTotal = 0;
+        for (var rName in state.draftAllocations) {
+          var awId = state.draftAllocations[rName];
+          if (awId && validAwardIds[awId] && state.enablers.indexOf(rName) !== -1) {
+            awardToPerson[awId] = rName;
+            assignedTotal++;
+          }
+        }
+        document.getElementById("badgeAssignedStatus").textContent =
+          "Matched: " + assignedTotal + " / " + state.awards.length;
+
+        var filterStr = state.searchFilter.trim().toLowerCase();
+        var gridHtml = "";
+        for (var idx = 0; idx < state.awards.length; idx++) {
+          var awardObj = state.awards[idx];
+          if (
+            filterStr &&
+            awardObj.title.toLowerCase().indexOf(filterStr) === -1 &&
+            awardObj.desc.toLowerCase().indexOf(filterStr) === -1
+          ) {
+            continue;
+          }
+
+          var selectedRecipient = awardToPerson[awardObj.id] || "";
+          var isAssigned = Boolean(selectedRecipient);
+
+          var personOptions = '<option value="">' +
+            (isAssigned ? '↩ Unselect (' + escapeHtml(selectedRecipient) + ')' : '-- Pick 1 SET Member --') +
+            '</option>';
+          for (var p = 0; p < state.enablers.length; p++) {
+            var candidate = state.enablers[p];
+            var takenAwardId = state.draftAllocations[candidate];
+            var isTakenElsewhere = takenAwardId && validAwardIds[takenAwardId] && takenAwardId !== awardObj.id;
+            personOptions +=
+              '<option value="' + escapeHtml(candidate) + '"' +
+              (selectedRecipient === candidate ? ' selected' : '') + '>' +
+              escapeHtml(candidate) +
+              (candidate === state.currentVoter ? ' (You)' : '') +
+              (isTakenElsewhere ? ' (Currently on another award — pick to move here)' : '') +
+              '</option>';
+          }
+
+          gridHtml +=
+            '<div class="ballot-row' + (isAssigned ? ' assigned' : '') + '">' +
+              '<div>' +
+                '<div class="ballot-person" style="align-items:flex-start; gap:8px; margin-bottom:6px;">' +
+                  '<span style="line-height:1.3;">' +
+                    '<span style="font-size:20px; margin-right:6px;">' + escapeHtml(awardObj.emoji) + '</span>' +
+                    escapeHtml(awardObj.title) +
+                  '</span>' +
+                  (isAssigned
+                    ? '<button type="button" class="btn-mini" data-action="unassign-award" data-award-id="' + escapeHtml(awardObj.id) + '" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.45); white-space:nowrap;" title="Click to unselect ' + escapeHtml(selectedRecipient) + '">✓ ' + escapeHtml(selectedRecipient) + ' ✕</button>'
+                    : '<span style="font-size:12px; white-space:nowrap; color:#94a3b8;">Open</span>') +
+                '</div>' +
+                '<div style="font-size:13px; color:#cbd5e1; font-style:italic; line-height:1.4;">"' +
+                  escapeHtml(awardObj.desc) + '"</div>' +
+              '</div>' +
+              '<select class="ballot-select js-pick-enabler" data-award-id="' + escapeHtml(awardObj.id) + '">' +
+                personOptions +
+              '</select>' +
+            '</div>';
+        }
+        document.getElementById("ballotGridContainer").innerHTML = gridHtml;
+      }
+
+      function renderGroupTallyGrid() {
+        var container = document.getElementById("groupTallyGridContainer");
+        if (!container) return;
+        var html = "";
+        for (var i = 0; i < state.awards.length; i++) {
+          var aw = state.awards[i];
+          var tallyMap = state.groupTallies[aw.id] || {};
+          var rowTotal = 0;
+          var topCount = 0;
+          for (var pCheck in tallyMap) {
+            if (!tallyMap.hasOwnProperty(pCheck)) continue;
+            var cVal = tallyMap[pCheck] || 0;
+            rowTotal += cVal;
+            if (cVal > topCount) topCount = cVal;
+          }
+
+          var chipsHtml = "";
+          for (var j = 0; j < state.enablers.length; j++) {
+            var member = state.enablers[j];
+            var votes = tallyMap[member] || 0;
+            var isLeader = votes > 0 && votes === topCount;
+            chipsHtml +=
+              '<div style="display:inline-flex; align-items:center; gap:4px; background:' +
+              (isLeader ? 'rgba(245,158,11,0.22)' : 'var(--bg-card)') +
+              '; border:1px solid ' + (isLeader ? 'var(--gold)' : 'var(--border)') +
+              '; border-radius:999px; padding:4px 8px;">' +
+                '<button type="button" data-action="group-vote-add" data-award-id="' + escapeHtml(aw.id) + '" data-person="' + escapeHtml(member) + '" style="background:transparent; color:' + (isLeader ? 'var(--gold-light)' : '#fff') + '; font-size:13px; padding:2px 4px; font-weight:700;">' +
+                  escapeHtml(member) + ' <span style="background:rgba(255,255,255,0.14); padding:1px 6px; border-radius:999px; font-family:monospace; margin-left:2px;">' + votes + '</span>' +
+                '</button>' +
+                (votes > 0
+                  ? '<button type="button" data-action="group-vote-sub" data-award-id="' + escapeHtml(aw.id) + '" data-person="' + escapeHtml(member) + '" style="background:rgba(239,68,68,0.22); color:#fca5a5; font-size:11px; padding:1px 5px; border-radius:999px;" title="Remove 1 vote">−</button>'
+                  : '') +
+              '</div>';
+          }
+
+          html +=
+            '<div class="ballot-row' + (rowTotal > 0 ? ' assigned' : '') + '">' +
+              '<div>' +
+                '<div class="ballot-person" style="align-items:flex-start; gap:8px; margin-bottom:6px;">' +
+                  '<span style="line-height:1.3;">' +
+                    '<span style="font-size:20px; margin-right:6px;">' + escapeHtml(aw.emoji) + '</span>' +
+                    escapeHtml(aw.title) +
+                  '</span>' +
+                  '<span class="badge ' + (rowTotal > 0 ? 'badge-gold' : '') + '">' + rowTotal + ' votes</span>' +
+                '</div>' +
+                '<div style="font-size:13px; color:#cbd5e1; font-style:italic; line-height:1.4; margin-bottom:10px;">"' +
+                  escapeHtml(aw.desc) + '"</div>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + chipsHtml + '</div>' +
+              '</div>' +
+            '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. FAIR 1-TO-1 MAXIMUM-WEIGHT BIPARTITE MATCHING (HUNGARIAN ALGORITHM)
+      // -----------------------------------------------------------------------
+      function seededRandom(seed) {
+        var x = Math.sin(seed++) * 10000;
+        return x - Math.floor(x);
+      }
+
+      function computeFairMatches() {
+        var people = state.enablers.slice();
+        var awards = state.awards.slice();
+        var nPeople = people.length;
+        var nAwards = awards.length;
+
+        if (nPeople === 0 || nAwards === 0) {
+          state.matches = [];
+          state.revealedCount = 0;
+          return;
+        }
+
+        var voteCounts = [];
+        for (var p = 0; p < nPeople; p++) {
+          voteCounts[p] = [];
+          for (var a = 0; a < nAwards; a++) {
+            voteCounts[p][a] = 0;
+          }
+        }
+
+        var totalBallots = 0;
+        for (var voter in state.ballots) {
+          if (!state.ballots.hasOwnProperty(voter)) continue;
+          totalBallots++;
+          var ballot = state.ballots[voter];
+          for (var pIdx = 0; pIdx < nPeople; pIdx++) {
+            var recName = people[pIdx];
+            var chosenId = ballot[recName];
+            if (!chosenId) continue;
+            for (var aIdx = 0; aIdx < nAwards; aIdx++) {
+              if (awards[aIdx].id === chosenId) {
+                voteCounts[pIdx][aIdx]++;
+                break;
+              }
+            }
+          }
+        }
+
+        var groupMaxVotes = 0;
+        for (var gAwId in state.groupTallies) {
+          if (!state.groupTallies.hasOwnProperty(gAwId)) continue;
+          var aIdxFound = -1;
+          for (var aa = 0; aa < nAwards; aa++) {
+            if (awards[aa].id === gAwId) { aIdxFound = aa; break; }
+          }
+          if (aIdxFound === -1) continue;
+          var pVotesObj = state.groupTallies[gAwId] || {};
+          var rowSum = 0;
+          for (var pPerson in pVotesObj) {
+            if (!pVotesObj.hasOwnProperty(pPerson)) continue;
+            var addV = pVotesObj[pPerson] || 0;
+            rowSum += addV;
+            var pFound = people.indexOf(pPerson);
+            if (pFound !== -1 && addV > 0) {
+              voteCounts[pFound][aIdxFound] += addV;
+            }
+          }
+          if (rowSum > groupMaxVotes) groupMaxVotes = rowSum;
+        }
+        totalBallots += groupMaxVotes;
+
+        var N = Math.max(nPeople, nAwards);
+        var maxWeight = (totalBallots + 2) * 10000 + 2000;
+        var cost = [];
+        var seedCounter = state.tieSeed;
+
+        for (var i = 0; i < N; i++) {
+          cost[i] = [];
+          for (var j = 0; j < N; j++) {
+            if (i < nPeople && j < nAwards) {
+              var votes = voteCounts[i][j];
+              var tieJitter = Math.floor(seededRandom(seedCounter++) * 900) + 50;
+              var weight = votes * 10000 + tieJitter;
+              cost[i][j] = maxWeight - weight;
+            } else {
+              cost[i][j] = maxWeight;
+            }
+          }
+        }
+
+        var u = new Array(N + 1).fill(0);
+        var v = new Array(N + 1).fill(0);
+        var pMatch = new Array(N + 1).fill(0);
+        var way = new Array(N + 1).fill(0);
+
+        for (var row = 1; row <= N; row++) {
+          pMatch[0] = row;
+          var j0 = 0;
+          var minv = new Array(N + 1).fill(Infinity);
+          var used = new Array(N + 1).fill(false);
+          do {
+            used[j0] = true;
+            var i0 = pMatch[j0];
+            var delta = Infinity;
+            var j1 = 0;
+            for (var col = 1; col <= N; col++) {
+              if (!used[col]) {
+                var cur = cost[i0 - 1][col - 1] - u[i0] - v[col];
+                if (cur < minv[col]) {
+                  minv[col] = cur;
+                  way[col] = j0;
+                }
+                if (minv[col] < delta) {
+                  delta = minv[col];
+                  j1 = col;
+                }
+              }
+            }
+            for (var col2 = 0; col2 <= N; col2++) {
+              if (used[col2]) {
+                u[pMatch[col2]] += delta;
+                v[col2] -= delta;
+              } else {
+                minv[col2] -= delta;
+              }
+            }
+            j0 = j1;
+          } while (pMatch[j0] !== 0);
+
+          do {
+            var j1Next = way[j0];
+            pMatch[j0] = pMatch[j1Next];
+            j0 = j1Next;
+          } while (j0 !== 0);
+        }
+
+        var assignedAwardForPerson = new Array(N).fill(-1);
+        for (var c = 1; c <= N; c++) {
+          if (pMatch[c] > 0) {
+            assignedAwardForPerson[pMatch[c] - 1] = c - 1;
+          }
+        }
+
+        var results = [];
+        for (var personIdx = 0; personIdx < nPeople; personIdx++) {
+          var awIdx = assignedAwardForPerson[personIdx];
+          var awardObj = awards[awIdx] || awards[personIdx % nAwards];
+          var votesWon = (awIdx >= 0 && awIdx < nAwards) ? voteCounts[personIdx][awIdx] : 0;
+
+          var maxVotesOnAward = 0;
+          var tieCount = 0;
+          for (var otherP = 0; otherP < nPeople; otherP++) {
+            var vOther = (awIdx >= 0 && awIdx < nAwards) ? voteCounts[otherP][awIdx] : 0;
+            if (vOther > maxVotesOnAward) {
+              maxVotesOnAward = vOther;
+              tieCount = 1;
+            } else if (vOther === maxVotesOnAward && vOther > 0) {
+              tieCount++;
+            }
+          }
+
+          var reason = "1-to-1 Best Fit";
+          if (totalBallots === 0) {
+            reason = "Random Ceremonial Draw";
+          } else if (votesWon > 0 && votesWon === maxVotesOnAward && tieCount === 1) {
+            reason = "Clear Vote Winner (" + votesWon + " votes)";
+          } else if (votesWon > 0 && tieCount > 1) {
+            reason = "Tie-Breaker Winner (" + votesWon + " votes)";
+          } else if (votesWon > 0) {
+            reason = "Strong Runner-Up Match (" + votesWon + " votes)";
+          }
+
+          results.push({
+            person: people[personIdx],
+            award: awardObj,
+            votes: votesWon,
+            totalBallots: totalBallots,
+            reason: reason
+          });
+        }
+
+        state.matches = results;
+        state.revealedCount = 0;
+      }
+
+      function renderRevealView() {
+        var total = state.matches.length;
+        var revealed = state.revealedCount;
+        var nextBtn = document.getElementById("btnRevealNext");
+        if (nextBtn) {
+          if (revealed < total) {
+            nextBtn.textContent = "✨ Reveal Next Winner (" + (revealed + 1) + "/" + total + ")";
+          } else {
+            nextBtn.textContent = "🎉 All " + total + " Winners Revealed!";
+          }
+        }
+
+        var spotlight = document.getElementById("spotlightBox");
+        if (revealed > 0 && state.matches[revealed - 1]) {
+          var latest = state.matches[revealed - 1];
+          spotlight.classList.remove("hidden");
+          document.getElementById("spotlightStepBadge").textContent = "AWARD #" + revealed + " OF " + total;
+          document.getElementById("spotlightEmoji").textContent = latest.award.emoji;
+          document.getElementById("spotlightAwardTitle").textContent = latest.award.title;
+          document.getElementById("spotlightAwardDesc").textContent = '"' + latest.award.desc + '"';
+          document.getElementById("spotlightWinnerName").textContent = latest.person;
+          document.getElementById("spotlightStats").innerHTML =
+            '<span class="badge badge-green">' + escapeHtml(latest.reason) + '</span>';
+        } else {
+          spotlight.classList.add("hidden");
+        }
+
+        var gridHtml = "";
+        for (var i = 0; i < revealed; i++) {
+          var item = state.matches[i];
+          gridHtml +=
+            '<div class="winner-card">' +
+              '<div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+                  '<span style="font-size:28px;">' + escapeHtml(item.award.emoji) + '</span>' +
+                  '<span class="badge badge-gold">#' + (i + 1) + '</span>' +
+                '</div>' +
+                '<div style="font-size:15px; font-weight:800; color:var(--gold-light); margin-bottom:4px;">' +
+                  escapeHtml(item.award.title) +
+                '</div>' +
+                '<div style="font-size:12px; color:#cbd5e1; font-style:italic;">"' +
+                  escapeHtml(item.award.desc) + '"</div>' +
+              '</div>' +
+              '<div style="padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">' +
+                '<strong style="font-size:17px; color:#fff;">🏆 ' + escapeHtml(item.person) + '</strong>' +
+                '<span class="badge" style="font-size:10px;">' + escapeHtml(item.reason) + '</span>' +
+              '</div>' +
+            '</div>';
+        }
+        document.getElementById("winnersGridContainer").innerHTML = gridHtml;
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. CENTRAL EVENT DELEGATION
+      // -----------------------------------------------------------------------
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-action");
+
+        if (action === "switch-tab") {
+          switchTab(btn.getAttribute("data-tab"));
+        } else if (action === "set-vote-mode") {
+          state.voteMode = btn.getAttribute("data-mode") || "single";
+          renderVoteView();
+        } else if (action === "group-vote-add") {
+          var gAw = btn.getAttribute("data-award-id");
+          var gPerson = btn.getAttribute("data-person");
+          if (!state.groupTallies[gAw]) state.groupTallies[gAw] = {};
+          state.groupTallies[gAw][gPerson] = (state.groupTallies[gAw][gPerson] || 0) + 1;
+          saveToStorage();
+          renderVoteView();
+        } else if (action === "group-vote-sub") {
+          var gAwSub = btn.getAttribute("data-award-id");
+          var gPersonSub = btn.getAttribute("data-person");
+          if (state.groupTallies[gAwSub] && state.groupTallies[gAwSub][gPersonSub] > 0) {
+            state.groupTallies[gAwSub][gPersonSub]--;
+            saveToStorage();
+            renderVoteView();
+          }
+        } else if (action === "clear-group-tallies") {
+          state.groupTallies = {};
+          saveToStorage();
+          renderVoteView();
+          showToast("🗑️ Cleared live group tallies");
+        } else if (action === "toggle-timer") {
+          toggleTimer();
+        } else if (action === "reset-timer") {
+          resetTimer();
+        } else if (action === "toggle-host-mode") {
+          if (state.isHost) {
+            state.isHost = false;
+            state.pin = "";
+            applyRoleUI();
+            switchTab("vote");
+            showToast("🔒 Switched to Locked Player Mode");
+          } else {
+            openPinModal();
+          }
+        } else if (action === "open-pin-modal") {
+          openPinModal();
+        } else if (action === "verify-pin") {
+          var entered = (document.getElementById("inputPinAttempt").value || "").trim();
+          api("POST", "/api/verify", { pin: entered }).then(function (r) {
+            if (r.ok && r.data.ok) {
+              state.isHost = true;
+              state.pin = entered;
+              closeAllModals();
+              applyRoleUI();
+              switchTab("setup");
+              showToast("🔓 Host Mode Unlocked!");
+              pollState();
+            } else {
+              showToast("❌ Incorrect Host PIN");
+            }
+          }).catch(function () { showToast("❌ Network error"); });
+        } else if (action === "close-modals") {
+          closeAllModals();
+        } else if (action === "save-room-settings") {
+          var hp = (document.getElementById("inputHostPin").value || "").trim();
+          if (!hp) return;
+          api("POST", "/api/admin", { pin: state.pin, patch: { hostPin: hp } }).then(function (r) {
+            if (r.ok) { state.pin = hp; showToast("✅ Host PIN changed"); }
+            else { showToast("❌ Could not change PIN"); }
+          });
+        } else if (action === "copy-player-link") {
+          var playerUrl = window.location.origin + "/";
+          copyTextSafe(playerUrl, "🔗 SET Player link copied! Paste it in your meeting chat.");
+        } else if (action === "add-enabler") {
+          var inp = document.getElementById("inputNewEnabler");
+          var val = (inp.value || "").trim();
+          if (!val) return;
+          if (state.enablers.indexOf(val) !== -1) {
+            showToast("⚠️ " + val + " is already in the list");
+            return;
+          }
+          state.enablers.push(val);
+          state.enablers.sort(function (a, b) { return a.localeCompare(b, undefined, { sensitivity: "base" }); });
+          inp.value = "";
+          saveToStorage();
+          renderSetupView();
+          updateBallotCounts();
+          showToast("✅ Added " + val + " (sorted A–Z)");
+        } else if (action === "remove-enabler") {
+          var rIdx = parseInt(btn.getAttribute("data-idx"), 10);
+          var removed = state.enablers.splice(rIdx, 1)[0];
+          saveToStorage();
+          renderSetupView();
+          updateBallotCounts();
+          showToast("Removed " + removed);
+        } else if (action === "open-bulk-enablers") {
+          document.getElementById("textareaBulkEnablers").value = state.enablers.join("\n");
+          document.getElementById("modalBulkEnablers").classList.add("open");
+        } else if (action === "save-bulk-enablers") {
+          var lines = document.getElementById("textareaBulkEnablers").value.split(/\r?\n/);
+          var cleaned = [];
+          for (var i = 0; i < lines.length; i++) {
+            var n = lines[i].trim();
+            if (n && cleaned.indexOf(n) === -1) cleaned.push(n);
+          }
+          if (cleaned.length > 0) {
+            cleaned.sort(function (a, b) { return a.localeCompare(b, undefined, { sensitivity: "base" }); });
+            state.enablers = cleaned;
+            saveToStorage();
+            renderSetupView();
+            updateBallotCounts();
+            closeAllModals();
+            showToast("✅ Updated SET roster (" + cleaned.length + " members sorted A–Z)");
+          }
+        } else if (action === "remove-award") {
+          var aIdx = parseInt(btn.getAttribute("data-idx"), 10);
+          state.awards.splice(aIdx, 1);
+          saveToStorage();
+          renderSetupView();
+          showToast("Removed award");
+        } else if (action === "add-custom-award") {
+          var newId = "set_" + Date.now();
+          state.awards.unshift({
+            id: newId,
+            emoji: "🌟",
+            title: "The Custom Character Award",
+            desc: "Click here to customize this SET award's funny description!"
+          });
+          saveToStorage();
+          renderSetupView();
+          showToast("✨ Added new award at top—click to edit!");
+        } else if (action === "reset-default-awards") {
+          state.awards = JSON.parse(JSON.stringify(DEFAULT_AWARDS));
+          saveToStorage();
+          renderSetupView();
+          showToast("🔄 Restored all 9 PT SET Character Awards");
+        } else if (action === "open-backup-bank") {
+          var bList = document.getElementById("backupBankList");
+          var bHtml = "";
+          for (var b = 0; b < BACKUP_AWARDS.length; b++) {
+            var bk = BACKUP_AWARDS[b];
+            bHtml +=
+              '<div class="enabler-item" style="align-items:flex-start;">' +
+                '<div style="flex:1;">' +
+                  '<div style="font-weight:700; font-size:14px;">' + escapeHtml(bk.emoji + " " + bk.title) + '</div>' +
+                  '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(bk.desc) + '</div>' +
+                '</div>' +
+                '<button type="button" class="btn-primary" data-action="add-from-bank" data-bank-idx="' + b + '">+ Add</button>' +
+              '</div>';
+          }
+          bList.innerHTML = bHtml;
+          document.getElementById("modalBackupBank").classList.add("open");
+        } else if (action === "add-from-bank") {
+          var bIdx = parseInt(btn.getAttribute("data-bank-idx"), 10);
+          var picked = BACKUP_AWARDS[bIdx];
+          if (picked) {
+            state.awards.push({
+              id: "bk_" + Date.now() + "_" + bIdx,
+              emoji: picked.emoji,
+              title: picked.title,
+              desc: picked.desc
+            });
+            saveToStorage();
+            renderSetupView();
+            showToast("✅ Added " + picked.title);
+          }
+        } else if (action === "export-json") {
+          var exportStr = JSON.stringify({
+            enablers: state.enablers,
+            awards: state.awards,
+            ballots: state.ballots,
+            groupTallies: state.groupTallies
+          }, null, 2);
+          copyTextSafe(exportStr, "💾 SET Session JSON copied to clipboard!");
+        } else if (action === "open-import-modal") {
+          document.getElementById("textareaImportJson").value = "";
+          document.getElementById("modalImportJson").classList.add("open");
+        } else if (action === "run-import-json") {
+          try {
+            var imp = JSON.parse(document.getElementById("textareaImportJson").value);
+            if (Array.isArray(imp.enablers)) state.enablers = imp.enablers;
+            if (Array.isArray(imp.awards)) state.awards = imp.awards;
+            if (imp.ballots && typeof imp.ballots === "object") {
+              for (var k in imp.ballots) {
+                if (imp.ballots.hasOwnProperty(k)) state.ballots[k] = imp.ballots[k];
+              }
+            }
+            if (imp.groupTallies && typeof imp.groupTallies === "object") {
+              state.groupTallies = imp.groupTallies;
+            }
+            saveToStorage(true);
+            renderSetupView();
+            updateBallotCounts();
+            closeAllModals();
+            showToast("✅ SET Session & ballots imported!");
+          } catch (err) {
+            showToast("❌ Invalid JSON format");
+          }
+        } else if (action === "autofill-ballot") {
+          var used = {};
+          for (var r in state.draftAllocations) {
+            if (state.draftAllocations[r]) used[state.draftAllocations[r]] = true;
+          }
+          var available = state.awards.filter(function (a) { return !used[a.id]; });
+          for (var sh = available.length - 1; sh > 0; sh--) {
+            var rnd = Math.floor(Math.random() * (sh + 1));
+            var tmp = available[sh];
+            available[sh] = available[rnd];
+            available[rnd] = tmp;
+          }
+          var ptr = 0;
+          for (var eIdx = 0; eIdx < state.enablers.length; eIdx++) {
+            var person = state.enablers[eIdx];
+            if (!state.draftAllocations[person] && ptr < available.length) {
+              state.draftAllocations[person] = available[ptr].id;
+              ptr++;
+            }
+          }
+          renderVoteView();
+          showToast("🎲 Auto-filled remaining unique awards!");
+        } else if (action === "clear-my-ballot") {
+          state.draftAllocations = {};
+          renderVoteView();
+          showToast("Cleared current form");
+        } else if (action === "unassign-award") {
+          var targetAwardId = btn.getAttribute("data-award-id");
+          for (var recKey in state.draftAllocations) {
+            if (state.draftAllocations[recKey] === targetAwardId) {
+              delete state.draftAllocations[recKey];
+              showToast("↩ Unselected " + recKey + " — now available for another award!");
+              break;
+            }
+          }
+          renderVoteView();
+        } else if (action === "submit-ballot") {
+          var count = 0;
+          for (var key in state.draftAllocations) {
+            if (state.draftAllocations[key] && state.enablers.indexOf(key) !== -1) count++;
+          }
+          if (count === 0) {
+            showToast("⚠️ Please match at least 1 award before submitting!");
+            return;
+          }
+          var voterName = state.currentVoter;
+          var snapshot = JSON.parse(JSON.stringify(state.draftAllocations));
+          api("POST", "/api/ballot", { voter: voterName, ballot: snapshot }).then(function (r) {
+            if (!r.ok) { showToast("❌ Ballot not saved—try again"); return; }
+            applyServerState(r.data);
+            renderVoteView();
+            triggerConfetti();
+            showToast("✅ SET Ballot submitted for " + voterName + " (" + count + " awards matched)!");
+          }).catch(function () { showToast("❌ Network error—ballot not saved"); });
+        } else if (action === "simulate-votes") {
+          var created = 0;
+          for (var vIdx = 0; vIdx < state.enablers.length; vIdx++) {
+            var vName = state.enablers[vIdx];
+            if (state.ballots[vName]) continue;
+            var pool = state.awards.slice();
+            for (var sIdx = pool.length - 1; sIdx > 0; sIdx--) {
+              var rNum = Math.floor(Math.random() * (sIdx + 1));
+              var swap = pool[sIdx];
+              pool[sIdx] = pool[rNum];
+              pool[rNum] = swap;
+            }
+            var simBallot = {};
+            for (var p = 0; p < state.enablers.length && p < pool.length; p++) {
+              simBallot[state.enablers[p]] = pool[p].id;
+            }
+            state.ballots[vName] = simBallot;
+            created++;
+          }
+          saveToStorage(true);
+          loadDraftForVoter(state.currentVoter);
+          renderVoteView();
+          showToast("🪄 Simulated " + created + " remaining SET ballots!");
+        } else if (action === "clear-all-votes") {
+          if (!window.confirm("Delete ALL submitted ballots for everyone?")) return;
+          state.ballots = {};
+          state.groupTallies = {};
+          state.draftAllocations = {};
+          saveToStorage(true);
+          renderVoteView();
+          showToast("🗑️ All SET ballots & tallies reset");
+        } else if (action === "finish-and-reveal") {
+          computeFairMatches();
+          switchTab("reveal");
+        } else if (action === "reveal-next") {
+          if (state.revealedCount < state.matches.length) {
+            state.revealedCount++;
+            renderRevealView();
+            triggerConfetti();
+          } else {
+            showToast("🎉 All SET winners have already been revealed!");
+          }
+        } else if (action === "reveal-all") {
+          state.revealedCount = state.matches.length;
+          renderRevealView();
+          triggerConfetti();
+          showToast("🏆 Revealed all " + state.matches.length + " SET winners!");
+        } else if (action === "reroll-ties") {
+          state.tieSeed = Math.floor(Math.random() * 10000);
+          computeFairMatches();
+          state.revealedCount = state.matches.length;
+          renderRevealView();
+          showToast("🎲 Re-rolled tie-breakers fairly!");
+        } else if (action === "copy-results-chat") {
+          var linesOut = ["🏆 2026 PT SET AWARDS WINNERS 🏆", ""];
+          for (var m = 0; m < state.matches.length; m++) {
+            var it = state.matches[m];
+            linesOut.push((m + 1) + ". " + it.award.emoji + " " + it.award.title + " → " + it.person + " (" + it.reason + ")");
+          }
+          copyTextSafe(linesOut.join("\n"), "📋 Full SET winners list copied for meeting chat!");
+        }
+      });
+
+      // Handle inline input & select changes
+      document.addEventListener("input", function (e) {
+        var target = e.target;
+        if (target.classList.contains("js-edit-award")) {
+          var idx = parseInt(target.getAttribute("data-award-idx"), 10);
+          var field = target.getAttribute("data-field");
+          if (state.awards[idx]) {
+            state.awards[idx][field] = target.value;
+            saveToStorage();
+          }
+        } else if (target.id === "inputSearchEnabler") {
+          state.searchFilter = target.value;
+          renderVoteView();
+        }
+      });
+
+      document.addEventListener("change", function (e) {
+        var target = e.target;
+        if (target.classList.contains("js-edit-enabler")) {
+          var idx = parseInt(target.getAttribute("data-enabler-idx"), 10);
+          var newVal = (target.value || "").trim();
+          if (newVal && state.enablers[idx]) {
+            state.enablers[idx] = newVal;
+            state.enablers.sort(function (a, b) { return a.localeCompare(b, undefined, { sensitivity: "base" }); });
+            saveToStorage();
+            renderSetupView();
+            showToast("✅ Updated & sorted SET members A–Z");
+          }
+        } else if (target.id === "selectCurrentVoter") {
+          state.currentVoter = target.value;
+          loadDraftForVoter(state.currentVoter);
+          renderVoteView();
+        } else if (target.classList.contains("js-pick-enabler")) {
+          var awId = target.getAttribute("data-award-id");
+          var chosenPerson = target.value;
+          for (var existingRec in state.draftAllocations) {
+            if (state.draftAllocations[existingRec] === awId) {
+              delete state.draftAllocations[existingRec];
+            }
+          }
+          if (chosenPerson) {
+            if (state.draftAllocations[chosenPerson] && state.draftAllocations[chosenPerson] !== awId) {
+              showToast("↔ Moved " + chosenPerson + " to this award");
+            }
+            state.draftAllocations[chosenPerson] = awId;
+          }
+          renderVoteView();
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 10. INITIAL BOOTSTRAP
+      // -----------------------------------------------------------------------
+      function initApp() {
+        applyRoleUI();
+        renderTimer();
+        api("GET", "/api/state").then(function (r) {
+          if (r.ok) {
+            if (Array.isArray(r.data.enablers)) state.enablers = r.data.enablers;
+            if (Array.isArray(r.data.awards)) state.awards = r.data.awards;
+            state.ballots = r.data.ballots || {};
+            state.serverVersion = r.data.version;
+          }
+        }).catch(function () {
+          showToast("⚠️ Cannot reach server");
+        }).then(function () {
+          loadDraftForVoter(state.currentVoter);
+          switchTab("vote");
+          setInterval(pollState, 2000);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
