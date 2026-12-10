@@ -1453,7 +1453,15 @@
       }
 
       function renderChips() {
-        renderChips();
+        var chipsHtml = "";
+        for (var k = 0; k < state.enablers.length; k++) {
+          var person = state.enablers[k];
+          var voted = Boolean(state.ballots[person]);
+          chipsHtml += '<span class="voter-chip' + (voted ? ' voted' : '') + '">' +
+            (voted ? '✅ ' : '⏳ ') + escapeHtml(person) +
+            '</span>';
+        }
+        document.getElementById("voterChipsContainer").innerHTML = chipsHtml;
       }
 
       function loadDraftForVoter(voterName) {
